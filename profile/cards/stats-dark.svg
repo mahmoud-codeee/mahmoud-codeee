@@ -24,7 +24,7 @@
     
         <g class="ln" style="animation-delay:0.000s">
           <rect class="sq" x="120.5" y="58" width="15" height="15" rx="3" fill="#E1141A" style="animation-delay:0.000s"/>
-          <text x="128" y="126" font-size="46" font-weight="700" fill="#FBF3EC" text-anchor="middle">137</text>
+          <text x="128" y="126" font-size="46" font-weight="700" fill="#FBF3EC" text-anchor="middle">138</text>
           <text x="128" y="156" font-size="15" fill="#B9A79F" text-anchor="middle" letter-spacing="1">COMMITS</text>
         </g>
         
