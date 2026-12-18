@@ -1,0 +1,68 @@
+{
+  "source": "rest-fallback",
+  "fetchedAt": "2026-12-18T10:28:25.793Z",
+  "login": "mahmoud-codeee",
+  "stats": {
+    "totalCommitContributions": null,
+    "totalPullRequestContributions": null,
+    "totalIssueContributions": null,
+    "totalPullRequestReviewContributions": null,
+    "totalStars": 0,
+    "totalRepos": 10,
+    "followers": 3
+  },
+  "statsAvailable": false,
+  "languages": [
+    {
+      "name": "TypeScript",
+      "color": null,
+      "bytes": 287965,
+      "pct": 49.2572877146288
+    },
+    {
+      "name": "PHP",
+      "color": null,
+      "bytes": 144503,
+      "pct": 24.71767696291912
+    },
+    {
+      "name": "Blade",
+      "color": null,
+      "bytes": 72302,
+      "pct": 12.367476659813141
+    },
+    {
+      "name": "JavaScript",
+      "color": null,
+      "bytes": 56805,
+      "pct": 9.716667750002566
+    },
+    {
+      "name": "CSS",
+      "color": null,
+      "bytes": 13329,
+      "pct": 2.2799659262350884
+    },
+    {
+      "name": "HTML",
+      "color": null,
+      "bytes": 7827,
+      "pct": 1.338832118286596
+    },
+    {
+      "name": "PowerShell",
+      "color": null,
+      "bytes": 1883,
+      "pct": 0.3220928681146876
+    }
+  ],
+  "calendar": {
+    "days": [],
+    "available": false
+  },
+  "streak": {
+    "current": null,
+    "longest": null,
+    "available": false
+  }
+}

@@ -1,0 +1,72 @@
+name: Rebuild profile cards
+
+# Keeps the squares honest: re-fetches real GitHub data and re-renders
+# every SVG card on a schedule, whenever the generator code or config
+# changes, and on demand.
+on:
+  schedule:
+    # 03:17 UTC daily — off the hour to avoid GitHub Actions' busiest minute.
+    - cron: "17 3 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "profile/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/profile-cards.yml"
+  workflow_dispatch: {}
+
+# Least privilege: this workflow only ever needs to read the repo and push
+# the regenerated cards back to it.
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch real GitHub data
+        env:
+          # The default token is enough for public repo/star/language/
+          # follower data. For the contribution calendar, streak, and
+          # total commit/PR/issue/review counts (which need GraphQL
+          # `contributionsCollection`), add a classic PAT with the
+          # `read:user` scope as a repo secret named PROFILE_TOKEN — see
+          # README.md "Configuring GitHub Actions" for the exact steps.
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run fetch
+
+      - name: Render SVG cards
+        run: npm run render
+
+      - name: Validate generated cards
+        run: npm run validate
+
+      - name: Commit and push if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/data/github.json profile/cards/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: rebuild profile cards [skip ci]"
+            git push
+          fi

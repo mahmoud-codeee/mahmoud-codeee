@@ -1,0 +1,22 @@
+{
+  "name": "mahmoud-codeee-profile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated SVG card generation system for the mahmoud-codeee GitHub profile README — a profile that builds itself out of squares.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "build": "npm run fetch && npm run render",
+    "validate": "node profile/lib/validate.mjs"
+  },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  }
+}

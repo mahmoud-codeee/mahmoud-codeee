@@ -1,0 +1,135 @@
+{
+  "_comment": "Single source of truth for the generated profile README. Every fact in here is real and was verified against github.com/mahmoud-codeee on 2026-12-17. Do not invent values — add TODO markers instead and leave fetch.mjs/render.mjs to label anything unverifiable.",
+  "identity": {
+    "name": "Mahmoud",
+    "fullName": "Mahmoud Saad",
+    "username": "mahmoud-codeee",
+    "role": "Front-End Developer",
+    "roleSecondary": "Software Engineering Graduate",
+    "location": "Muscat, Oman",
+    "avatarPath": "profile/avatar.jpg",
+    "email": "mahmoudsaad200251@gmail.com"
+  },
+  "links": {
+    "github": "https://github.com/mahmoud-codeee",
+    "linkedin": "https://www.linkedin.com/in/mahmoud-saad-mokhtar",
+    "portfolio": "https://mahmoud-codeee.github.io/my-portfolio/",
+    "email": "mailto:mahmoudsaad200251@gmail.com"
+  },
+  "education": {
+    "degree": "B.Sc. Computer Science (Software Engineering)",
+    "institution": "Muscat College",
+    "affiliation": "Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA)",
+    "gpa": "3.9 / 4.00",
+    "honors": ["Dean's Honour List", "Graduated with Distinction"]
+  },
+  "experience": [
+    {
+      "title": "Front-End Developer Intern",
+      "company": "Ajarlee",
+      "location": "Muscat, Oman",
+      "period": "2026",
+      "status": "Completed — currently seeking employment",
+      "highlights": [
+        "Built a React admin dashboard and a bilingual Next.js customer website",
+        "Implemented 10+ Jira tasks end to end",
+        "Built reusable UI components used across both apps",
+        "Fixed UI bugs, improved forms and RTL (Arabic) layouts"
+      ],
+      "stack": ["React", "Next.js", "TypeScript", "Redux", "Formik", "Yup", "Tailwind CSS", "react-i18next", "Git", "Jira"]
+    }
+  ],
+  "timeline": [
+    { "type": "init", "label": "git init mahmoud-saad", "detail": "2022 — started BSc Software Engineering @ Muscat College" },
+    { "type": "commit", "label": "learn: javascript fundamentals", "detail": "Core JS, HTML5, CSS3" },
+    { "type": "commit", "label": "build: react + typescript apps", "detail": "React, TypeScript, Tailwind CSS, Redux" },
+    { "type": "merge", "label": "merge: dean's-honour-list -> transcript", "detail": "GPA 3.9/4.00 · Dean's Honour List" },
+    { "type": "tag", "label": "tag: graduated-with-distinction", "detail": "B.Sc. Software Engineering, UMPSA-affiliated" },
+    { "type": "branch", "label": "checkout -b internship/ajarlee", "detail": "2026 — Front-End Developer Intern, Muscat" },
+    { "type": "commit", "label": "feat: react admin dashboard + bilingual next.js site", "detail": "10+ Jira tasks, RTL layouts, reusable components" },
+    { "type": "merge", "label": "merge: internship/ajarlee -> main", "detail": "Internship completed" },
+    { "type": "status", "label": "status: open to work", "detail": "Seeking a Front-End Developer role" }
+  ],
+  "skills": {
+    "languages": [
+      { "name": "JavaScript", "slug": "javascript" },
+      { "name": "TypeScript", "slug": "typescript" },
+      { "name": "HTML5", "slug": "html5" },
+      { "name": "CSS3", "slug": "css" }
+    ],
+    "frameworks": [
+      { "name": "React", "slug": "react" },
+      { "name": "Next.js", "slug": "nextdotjs" },
+      { "name": "Redux", "slug": "redux" },
+      { "name": "Tailwind CSS", "slug": "tailwindcss" }
+    ],
+    "tools": [
+      { "name": "Vite", "slug": "vite" },
+      { "name": "Framer Motion", "slug": "framer" },
+      { "name": "Formik", "slug": "formik" },
+      { "name": "Yup", "slug": null },
+      { "name": "Git", "slug": "git" },
+      { "name": "GitHub", "slug": "github" },
+      { "name": "MySQL", "slug": "mysql" }
+    ]
+  },
+  "projects": [
+    {
+      "name": "my-portfolio",
+      "displayName": "Personal Portfolio",
+      "description": "Modern, responsive portfolio built with React, TypeScript, Vite, and Tailwind CSS to showcase projects, skills, and contact information.",
+      "tech": ["React", "TypeScript", "Vite", "Tailwind CSS"],
+      "repo": "https://github.com/mahmoud-codeee/my-portfolio",
+      "demo": "https://mahmoud-codeee.github.io/my-portfolio/"
+    },
+    {
+      "name": "typerush",
+      "displayName": "TypeRush",
+      "description": "TypeRush — a browser-based typing speed test that scores WPM and accuracy in real time.",
+      "tech": ["JavaScript", "HTML5", "CSS3"],
+      "repo": "https://github.com/mahmoud-codeee/typerush",
+      "demo": "https://mahmoud-codeee.github.io/typerush/"
+    },
+    {
+      "name": "task-manager-soft-ui",
+      "displayName": "Task Manager",
+      "description": "A clean Task Manager web app with Soft UI design — full CRUD and LocalStorage persistence.",
+      "tech": ["HTML5", "CSS3", "JavaScript"],
+      "repo": "https://github.com/mahmoud-codeee/task-manager-soft-ui",
+      "demo": "https://mahmoud-codeee.github.io/task-manager-soft-ui/"
+    },
+    {
+      "name": "weather-app",
+      "displayName": "Skies — Weather App",
+      "description": "Real-time weather app built with React, TypeScript, and the OpenWeatherMap API.",
+      "tech": ["React", "TypeScript", "OpenWeatherMap API"],
+      "repo": "https://github.com/mahmoud-codeee/weather-app",
+      "demo": null
+    }
+  ],
+  "theme": {
+    "dark": {
+      "bg": "#140A0B",
+      "bgRaised": "#1D1012",
+      "red": "#E1141A",
+      "burgundy": "#6E1420",
+      "burgundyLight": "#8C1E2B",
+      "text": "#FBF3EC",
+      "textMuted": "#B9A79F",
+      "grid": "#2A1619"
+    },
+    "light": {
+      "bg": "#FBF3EC",
+      "bgRaised": "#F2E4D8",
+      "red": "#E1141A",
+      "burgundy": "#6E1420",
+      "burgundyLight": "#8C1E2B",
+      "text": "#140A0B",
+      "textMuted": "#6B5650",
+      "grid": "#E6D5C7"
+    }
+  },
+  "font": {
+    "family": "JetBrains Mono"
+  }
+}

@@ -1,0 +1,15 @@
+# Dependencies — restored via `npm ci` using the committed package-lock.json
+node_modules/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+
+# Local scratch output, if any is ever generated outside profile/
+*.tmp
+.cache/
+
+# profile/data/github.json and profile/cards/*.svg are intentionally NOT
+# ignored — README.md references them directly from the repo, and the
+# GitHub Actions workflow commits the freshly fetched/rendered versions
+# back on every run.
