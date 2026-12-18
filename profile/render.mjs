@@ -12,7 +12,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildFontFaceCss } from "./lib/font.mjs";
-import { pixelateAvatar } from "./lib/avatar.mjs";
+import { loadAvatarPhoto } from "./lib/avatar.mjs";
 
 import header from "./generators/header.mjs";
 import about from "./generators/about.mjs";
@@ -69,9 +69,9 @@ async function main() {
   const avatarAbsPath = path.join(ROOT, config.identity.avatarPath);
   const hasAvatar = await fileExists(avatarAbsPath);
   if (!hasAvatar) {
-    console.warn(`[render] ${config.identity.avatarPath} not found — rendering the placeholder "M" monogram instead of a portrait. Add a real photo and re-run to replace it.`);
+    console.warn(`[render] ${config.identity.avatarPath} not found — rendering a plain "M" placeholder instead of a portrait. Add a real photo and re-run to replace it.`);
   }
-  const avatar = await pixelateAvatar(avatarAbsPath, 40);
+  const avatar = await loadAvatarPhoto(avatarAbsPath, 360);
 
   const { css: fontCss, family: fontFamily } = await buildFontFaceCss(config);
 
@@ -98,7 +98,7 @@ async function main() {
     }
   }
 
-  console.log(`[render] wrote cards to ${path.relative(ROOT, CARDS_DIR)} (avatar: ${hasAvatar ? "real photo" : "placeholder monogram"}, data source: ${data.source})`);
+  console.log(`[render] wrote cards to ${path.relative(ROOT, CARDS_DIR)} (avatar: ${hasAvatar ? "real photo" : "placeholder"}, data source: ${data.source})`);
 }
 
 main().catch((err) => {

@@ -31,14 +31,14 @@ export default function stats({ config, theme, fontFamily, fontCss, data }) {
   const cells = tiles
     .map((t, i) => {
       const cx = colW * i + colW / 2;
-      const sqY = 60;
+      const sqY = 58;
       const unavailable = t.value == null;
       const accent = unavailable ? theme.textMuted : theme.red;
       return `
         <g class="ln" style="animation-delay:${delays[i].toFixed(3)}s">
-          ${rectSquare({ x: cx - 7, y: sqY, size: 14, rx: 3, fill: accent, delay: delays[i] })}
-          <text x="${cx}" y="${sqY + 64}" font-size="40" font-weight="700" fill="${theme.text}" text-anchor="middle">${fmt(t.value)}</text>
-          <text x="${cx}" y="${sqY + 92}" font-size="13.5" fill="${theme.textMuted}" text-anchor="middle" letter-spacing="1">${t.label.toUpperCase()}</text>
+          ${rectSquare({ x: cx - 7.5, y: sqY, size: 15, rx: 3, fill: accent, delay: delays[i] })}
+          <text x="${cx}" y="${sqY + 68}" font-size="46" font-weight="700" fill="${theme.text}" text-anchor="middle">${fmt(t.value)}</text>
+          <text x="${cx}" y="${sqY + 98}" font-size="15" fill="${theme.textMuted}" text-anchor="middle" letter-spacing="1">${t.label.toUpperCase()}</text>
         </g>
         ${i > 0 ? `<line x1="${colW * i}" y1="40" x2="${colW * i}" y2="${HEIGHT - 40}" stroke="${theme.grid}" stroke-width="1"/>` : ""}
       `;
@@ -52,7 +52,7 @@ export default function stats({ config, theme, fontFamily, fontCss, data }) {
   const body = `
     <rect x="1" y="1" width="${WIDTH - 2}" height="${HEIGHT - 2}" rx="20" fill="none" stroke="${theme.grid}" stroke-width="1"/>
     ${cells}
-    ${textLine({ x: WIDTH / 2, y: HEIGHT - 16, text: footnote, size: 11.5, weight: 400, fill: theme.textMuted, anchor: "middle" })}
+    ${textLine({ x: WIDTH / 2, y: HEIGHT - 16, text: footnote, size: 12.5, weight: 400, fill: theme.textMuted, anchor: "middle" })}
   `;
 
   return svgShell({

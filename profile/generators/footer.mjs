@@ -6,7 +6,7 @@
 import { svgShell, textLine, staggerDelays } from "../lib/svgkit.mjs";
 
 const WIDTH = 1280;
-const HEIGHT = 200;
+const HEIGHT = 220;
 const DUR = 10;
 
 const LINES = [
@@ -19,12 +19,12 @@ const LINES = [
 
 export default function footer({ config, theme, fontFamily, fontCss }) {
   const delays = staggerDelays(LINES.length, { dur: DUR, buildFrac: 0.55 });
-  const startY = 56;
-  const lineHeight = 24;
+  const startY = 60;
+  const lineHeight = 27;
 
   const lines = LINES.map((line, i) => {
     const fill = line.color === "red" ? theme.red : line.color === "muted" ? theme.textMuted : theme.text;
-    return textLine({ x: 48, y: startY + i * lineHeight, text: line.text, size: 14.5, weight: line.color === "red" ? 700 : 400, fill, delay: delays[i] });
+    return textLine({ x: 48, y: startY + i * lineHeight, text: line.text, size: 16.5, weight: line.color === "red" ? 700 : 400, fill, delay: delays[i] });
   }).join("");
 
   const lastDelay = delays[delays.length - 1];
@@ -36,9 +36,9 @@ export default function footer({ config, theme, fontFamily, fontCss }) {
     <circle cx="26" cy="19" r="5" fill="${theme.red}" opacity="0.9"/>
     <circle cx="44" cy="19" r="5" fill="${theme.burgundyLight}" opacity="0.9"/>
     <circle cx="62" cy="19" r="5" fill="${theme.textMuted}" opacity="0.6"/>
-    ${textLine({ x: WIDTH / 2, y: 23, text: "mahmoud@main — ~/mahmoud-codeee", size: 12.5, weight: 400, fill: theme.textMuted, anchor: "middle" })}
+    ${textLine({ x: WIDTH / 2, y: 23, text: "mahmoud@main — ~/mahmoud-codeee", size: 14, weight: 400, fill: theme.textMuted, anchor: "middle" })}
     ${lines}
-    <text x="48" y="${startY + LINES.length * lineHeight}" font-size="14.5" fill="${theme.red}" class="ln cursor" style="animation-delay:${lastDelay.toFixed(3)}s">$ _</text>
+    <text x="48" y="${startY + LINES.length * lineHeight}" font-size="16.5" fill="${theme.red}" class="ln cursor" style="animation-delay:${lastDelay.toFixed(3)}s">$ _</text>
   `;
 
   return svgShell({

@@ -14,8 +14,8 @@ const CELL = 24;
 const GAP = 4;
 const GRID_PX = GRID * CELL + (GRID - 1) * GAP;
 const GRID_X = 70;
-const GRID_Y = 56; // clear of the header title at y=34
-const HEIGHT = GRID_Y + GRID_PX + 30;
+const GRID_Y = 58; // clear of the header title at y=36
+const HEIGHT = GRID_Y + GRID_PX + 36;
 
 // Largest-remainder apportionment so the 100 squares sum exactly to 100
 // while staying proportional to each language's real share.
@@ -67,21 +67,21 @@ export default function languages({ config, theme, fontFamily, fontCss, data }) 
   const legendDelays = staggerDelays(buckets.length, { dur: DUR, buildFrac: 0.5 });
   const legend = buckets
     .map((b, i) => {
-      const y = GRID_Y + 10 + i * 30;
+      const y = GRID_Y + 11 + i * 33;
       const delay = legendDelays[i];
       const color = languageColor(b.name, b.color) ?? theme.red;
       return `
         <g class="ln" style="animation-delay:${delay.toFixed(3)}s">
-          ${rectSquare({ x: legendX, y: y - 14, size: 14, rx: 4, fill: color, delay })}
-          ${textLine({ x: legendX + 22, y: y - 2, text: b.name, size: 14.5, weight: 400, fill: theme.text })}
-          ${textLine({ x: legendX + 320, y: y - 2, text: `${b.pct.toFixed(1)}%`, size: 13.5, weight: 400, fill: theme.textMuted, anchor: "end" })}
+          ${rectSquare({ x: legendX, y: y - 15, size: 15, rx: 4, fill: color, delay })}
+          ${textLine({ x: legendX + 24, y: y - 2, text: b.name, size: 16.5, weight: 400, fill: theme.text })}
+          ${textLine({ x: legendX + 330, y: y - 2, text: `${b.pct.toFixed(1)}%`, size: 15, weight: 400, fill: theme.textMuted, anchor: "end" })}
         </g>`;
     })
     .join("");
 
   const body = `
     <rect x="1" y="1" width="${WIDTH - 2}" height="${HEIGHT - 2}" rx="20" fill="none" stroke="${theme.grid}" stroke-width="1"/>
-    ${textLine({ x: GRID_X, y: 34, text: "languages --by-bytes", size: 15, weight: 700, fill: theme.red })}
+    ${textLine({ x: GRID_X, y: 36, text: "languages --by-bytes", size: 17, weight: 700, fill: theme.red })}
     ${squares}
     ${legend}
   `;

@@ -79,9 +79,9 @@ export default function streak({ config, theme, fontFamily, fontCss, data }) {
   const longestVal = available ? data.streak.longest : null;
 
   const statBlock = (x, label, value, sub) => `
-    <text x="${x}" y="118" font-size="44" font-weight="700" fill="${theme.text}">${value ?? "—"}</text>
-    <text x="${x}" y="142" font-size="13" fill="${theme.textMuted}" letter-spacing="1">${label.toUpperCase()}</text>
-    ${sub ? `<text x="${x}" y="160" font-size="11" fill="${theme.textMuted}">${sub}</text>` : ""}
+    <text x="${x}" y="120" font-size="50" font-weight="700" fill="${theme.text}">${value ?? "—"}</text>
+    <text x="${x}" y="146" font-size="14.5" fill="${theme.textMuted}" letter-spacing="1">${label.toUpperCase()}</text>
+    ${sub ? `<text x="${x}" y="166" font-size="12.5" fill="${theme.textMuted}">${sub}</text>` : ""}
   `;
 
   const placeholderNote = !available
@@ -89,7 +89,7 @@ export default function streak({ config, theme, fontFamily, fontCss, data }) {
         x: GRID_X,
         y: HEIGHT - 20,
         text: "sample layout — real calendar & streak need an authenticated run (see README setup)",
-        size: 12,
+        size: 13,
         weight: 400,
         fill: theme.textMuted,
       })
@@ -97,14 +97,14 @@ export default function streak({ config, theme, fontFamily, fontCss, data }) {
         x: GRID_X,
         y: HEIGHT - 20,
         text: "source: github graphql contribution calendar · live",
-        size: 11.5,
+        size: 13,
         weight: 400,
         fill: theme.textMuted,
       });
 
   const body = `
     <rect x="1" y="1" width="${WIDTH - 2}" height="${HEIGHT - 2}" rx="20" fill="none" stroke="${theme.grid}" stroke-width="1"/>
-    ${textLine({ x: GRID_X, y: 36, text: "contributions --last-year", size: 15, weight: 700, fill: theme.red })}
+    ${textLine({ x: GRID_X, y: 38, text: "contributions --last-year", size: 17, weight: 700, fill: theme.red })}
     <g class="ln" style="animation-delay:0s">${cells.join("")}</g>
     <line x1="${statX - 28}" y1="40" x2="${statX - 28}" y2="${HEIGHT - 40}" stroke="${theme.grid}" stroke-width="1"/>
     <g class="ln" style="animation-delay:${(DUR * 0.1).toFixed(2)}s">${statBlock(statX, "current streak", currentVal, available ? data.streak.currentRange?.start : null)}</g>

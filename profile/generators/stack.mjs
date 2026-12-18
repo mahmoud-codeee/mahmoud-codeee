@@ -10,10 +10,10 @@ import { getIcon } from "../lib/icons.mjs";
 const WIDTH = 1280;
 const DUR = 9;
 const COLS = 8;
-const CELL_W = 148;
-const CELL_H = 118;
-const TILE = 56;
-const TOP = 78;
+const CELL_W = 150;
+const CELL_H = 126;
+const TILE = 60;
+const TOP = 84;
 const LEFT = (WIDTH - COLS * CELL_W) / 2;
 
 export default function stack({ config, theme, fontFamily, fontCss }) {
@@ -53,9 +53,9 @@ export default function stack({ config, theme, fontFamily, fontCss }) {
       } else {
         glyph = textLine({
           x: cx,
-          y: cy + TILE / 2 + 8,
+          y: cy + TILE / 2 + 9,
           text: item.name.slice(0, 1).toUpperCase(),
-          size: 26,
+          size: 28,
           weight: 700,
           fill: theme.red,
           anchor: "middle",
@@ -65,9 +65,9 @@ export default function stack({ config, theme, fontFamily, fontCss }) {
 
       const label = textLine({
         x: cx,
-        y: cy + TILE + 22,
+        y: cy + TILE + 26,
         text: item.name,
-        size: 12.5,
+        size: 14,
         weight: 400,
         fill: theme.textMuted,
         anchor: "middle",
@@ -82,8 +82,8 @@ export default function stack({ config, theme, fontFamily, fontCss }) {
 
   const body = `
     <rect x="1" y="1" width="${WIDTH - 2}" height="${height - 2}" rx="20" fill="none" stroke="${theme.grid}" stroke-width="1"/>
-    ${textLine({ x: 48, y: 46, text: "stack --installed", size: 17, weight: 700, fill: theme.red })}
-    ${textLine({ x: 48 + "stack --installed".length * 10.6, y: 46, text: `(${items.length} technologies)`, size: 13, weight: 400, fill: theme.textMuted })}
+    ${textLine({ x: 48, y: 48, text: "stack --installed", size: 19, weight: 700, fill: theme.red })}
+    ${textLine({ x: 48 + "stack --installed".length * 11.8, y: 48, text: `(${items.length} technologies)`, size: 14.5, weight: 400, fill: theme.textMuted })}
     ${tiles}
   `;
 

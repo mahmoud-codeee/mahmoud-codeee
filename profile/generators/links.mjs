@@ -8,8 +8,8 @@
 import { svgShell, rectSquare, textLine, staggerDelays, escapeXml } from "../lib/svgkit.mjs";
 import { getIcon } from "../lib/icons.mjs";
 
-const WIDTH = 260;
-const HEIGHT = 64;
+const WIDTH = 280;
+const HEIGHT = 68;
 const DUR = 7;
 
 export const LINK_BUTTONS = [
@@ -28,17 +28,17 @@ export function renderLinkButton({ button, theme, fontFamily, fontCss }) {
 
   let glyph;
   if (icon) {
-    const scale = 20 / 24;
-    glyph = `<g class="ln" style="animation-delay:${delays[0].toFixed(3)}s" transform="translate(24,22) scale(${scale})"><path d="${icon.path}" fill="${theme.text}"/></g>`;
+    const scale = 21 / 24;
+    glyph = `<g class="ln" style="animation-delay:${delays[0].toFixed(3)}s" transform="translate(25,23) scale(${scale})"><path d="${icon.path}" fill="${theme.text}"/></g>`;
   } else {
-    glyph = textLine({ x: 34, y: 40, text: button.glyphText, size: 20, weight: 700, fill: theme.red, anchor: "middle", delay: delays[0] });
+    glyph = textLine({ x: 36, y: 42, text: button.glyphText, size: 21, weight: 700, fill: theme.red, anchor: "middle", delay: delays[0] });
   }
 
   const body = `
     <rect x="1" y="1" width="${WIDTH - 2}" height="${HEIGHT - 2}" rx="16" fill="${theme.bgRaised}" stroke="${theme.grid}"/>
-    ${rectSquare({ x: 14, y: 12, size: 40, rx: 10, fill: theme.bg, delay: delays[0] })}
+    ${rectSquare({ x: 15, y: 13, size: 42, rx: 10, fill: theme.bg, delay: delays[0] })}
     ${glyph}
-    ${textLine({ x: 66, y: 38, text: button.label, size: 16, weight: 700, fill: theme.text, delay: delays[1] })}
+    ${textLine({ x: 70, y: 40, text: button.label, size: 18, weight: 700, fill: theme.text, delay: delays[1] })}
   `;
 
   return svgShell({
