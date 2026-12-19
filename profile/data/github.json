@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-18T11:18:29.036Z",
+  "fetchedAt": "2026-12-19T09:14:33.829Z",
   "login": "mahmoud-codeee",
   "stats": {
     "totalCommitContributions": 138,
@@ -17,43 +17,43 @@
       "name": "TypeScript",
       "color": "#3178c6",
       "bytes": 287965,
-      "pct": 44.377134368103754
+      "pct": 44.3738519952169
     },
     {
       "name": "PHP",
       "color": "#4F5D95",
       "bytes": 144503,
-      "pct": 22.268779357193054
+      "pct": 22.267132237823446
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
-      "bytes": 114940,
-      "pct": 17.71294367117478
+      "bytes": 114988,
+      "pct": 17.719030066938696
     },
     {
       "name": "Blade",
       "color": "#f7523f",
       "bytes": 72302,
-      "pct": 11.142172031610222
+      "pct": 11.141347896300497
     },
     {
       "name": "HTML",
       "color": "#e34c26",
       "bytes": 13982,
-      "pct": 2.15471009579229
+      "pct": 2.1545507217791147
     },
     {
       "name": "CSS",
       "color": "#663399",
       "bytes": 13329,
-      "pct": 2.054078877615179
+      "pct": 2.0539269468311985
     },
     {
       "name": "PowerShell",
       "color": "#012456",
       "bytes": 1883,
-      "pct": 0.2901815985107196
+      "pct": 0.2901601351101468
     }
   ],
   "calendar": {
@@ -1550,7 +1550,7 @@
     "longest": 5,
     "currentRange": {
       "end": "2026-12-18",
-      "start": "2026-12-18"
+      "start": "2026-12-19"
     },
     "longestRange": {
       "start": "2026-07-31",
