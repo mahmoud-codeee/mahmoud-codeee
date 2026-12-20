@@ -1,20 +1,20 @@
 #!/usr/bin/env node
 // profile/render.mjs
 //
-// Reads profile/config.json + profile/data/github.json (+ profile/avatar.jpg
-// and profile/assets/screenshots/*.jpg if present), and generates every
+// Reads profile/config.json + profile/data/github.json (+
+// profile/assets/screenshots/*.jpg if present), and generates every
 // graphic the README embeds for the "modern futuristic developer portfolio"
 // system: hero, tech stack, experience, project cards, activity panel,
 // contact banner, and the small link badges. Run `npm run fetch` first so
 // data/github.json is up to date — render.mjs never calls the network
-// itself, it only draws what it's given.
+// itself, it only draws what it's given. The hero has no portrait — it's
+// an abstract geometric visual, by design (see profile/generators/hero.mjs).
 
 import { mkdir, writeFile, readFile, access, readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildFontFaceCss } from "./lib/font.mjs";
-import { loadAvatarPhoto } from "./lib/avatar.mjs";
 
 import hero from "./generators/hero.mjs";
 import stack from "./generators/stack.mjs";
@@ -72,18 +72,11 @@ async function main() {
     };
   }
 
-  const avatarAbsPath = path.join(ROOT, config.identity.avatarPath);
-  const hasAvatar = await fileExists(avatarAbsPath);
-  if (!hasAvatar) {
-    console.warn(`[render] ${config.identity.avatarPath} not found — rendering the hero without a portrait. Add a real photo and re-run to include it.`);
-  }
-  const avatar = await loadAvatarPhoto(avatarAbsPath, 560);
-
   const { css: fontCss, display, mono } = await buildFontFaceCss(config);
   const fonts = { display, mono };
 
   const theme = config.theme;
-  const ctx = { config, data, theme, fontCss, fonts, avatar };
+  const ctx = { config, data, theme, fontCss, fonts };
 
   await writeCard("hero", "svg", hero(ctx));
   await writeCard("stack", "svg", stack(ctx));
@@ -110,7 +103,7 @@ async function main() {
     await writeCard(`project-${project.name}`, "svg", renderProjectPlaceholder({ project, theme, fontCss, fonts }));
   }
 
-  console.log(`[render] wrote cards to ${path.relative(ROOT, CARDS_DIR)} (avatar: ${hasAvatar ? "real photo" : "placeholder"}, data source: ${data.source})`);
+  console.log(`[render] wrote cards to ${path.relative(ROOT, CARDS_DIR)} (data source: ${data.source})`);
 }
 
 main().catch((err) => {

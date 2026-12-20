@@ -35,14 +35,14 @@
     <text x="640" y="138" font-size="46" font-weight="700" font-family="Space Grotesk" fill="url(#accentGrad)" text-anchor="middle">Open to new opportunities</text>
     <text x="640" y="176" font-size="18" font-weight="500" fill="#8B91A7" text-anchor="middle" font-family="Space Grotesk">Front-End Developer · Muscat, Oman · reach out any time</text>
     
-    <rect x="495.9" y="208" width="288.2" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.045"/>
-    <rect x="496.4" y="208.5" width="287.2" height="43" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
-    <rect x="496.9" y="209" width="286.2" height="24.200000000000003" rx="21" fill="url(#sheenFade)"/>
+    <rect x="475.4" y="208" width="329.2" height="44" rx="22" fill="#FFFFFF" fill-opacity="0.045"/>
+    <rect x="475.9" y="208.5" width="328.2" height="43" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1"/>
+    <rect x="476.4" y="209" width="327.2" height="24.200000000000003" rx="21" fill="url(#sheenFade)"/>
   
     
-    <circle cx="521.9" cy="230" r="9.9" fill="#4C8DFF" opacity="0.35" filter="url(#glowSoft)"/>
-    <circle cx="521.9" cy="230" r="4.5" fill="#4C8DFF"/>
+    <circle cx="501.4" cy="230" r="9.9" fill="#4C8DFF" opacity="0.35" filter="url(#glowSoft)"/>
+    <circle cx="501.4" cy="230" r="4.5" fill="#4C8DFF"/>
   
-    <text x="537.9" y="236" font-size="14" font-weight="700" fill="#F5F6FA" text-anchor="start" letter-spacing="0.5" font-family="Space Mono">mahmoudsaad200251@gmail.com</text>
+    <text x="517.4" y="236" font-size="14" font-weight="700" fill="#F5F6FA" text-anchor="start" letter-spacing="0.5" font-family="Space Mono">mahmoudsaad200251@gmail.com</text>
   
 </svg>

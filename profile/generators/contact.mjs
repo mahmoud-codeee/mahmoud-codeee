@@ -17,7 +17,11 @@ export default function contact({ config, theme, fontCss, fonts }) {
   const sub = `${identity.role} · ${identity.location} · reach out any time`;
 
   const badgeText = identity.email;
-  const badgeW = badgeText.length * 8.6 + 56;
+  // Space Mono's own glyph advance plus the badge's letter-spacing adds up
+  // to a bit more than a flat per-character guess accounted for — widen the
+  // multiplier and give extra right-hand breathing room so a long email
+  // address never runs past the pill's rounded edge.
+  const badgeW = 42 + badgeText.length * 9.6 + 28;
   const badgeX = (WIDTH - badgeW) / 2;
 
   const body = `

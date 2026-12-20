@@ -1,8 +1,10 @@
 // profile/generators/hero.mjs
-// The hero banner for the "modern futuristic developer portfolio" system:
-// a glowing glass-ringed portrait with orbiting tech-icon nodes, set against
-// a deep-charcoal, dot-grid, dual-glow-orb backdrop, next to oversized
-// gradient-accented display type.
+// The hero banner for the "modern futuristic developer portfolio" system.
+// No portrait, by design: the right side is an abstract glowing geometric
+// composition — concentric rotated "glass" squares around a glowing core,
+// two orbit rings, and three tech-icon nodes tethered to the core — set
+// against a deep-charcoal, dot-grid, dual-glow-orb backdrop, next to
+// oversized gradient-accented display type.
 
 import { svgShell, textLine, sharedDefs, atmosphericBackground, glassPanel, glowDot, escapeXml } from "../lib/svgkit.mjs";
 import { getIcon } from "../lib/icons.mjs";
@@ -10,62 +12,88 @@ import { getIcon } from "../lib/icons.mjs";
 const WIDTH = 1280;
 const HEIGHT = 600;
 const PAD_X = 80;
-const PHOTO_SIZE = 400;
-const PHOTO_X = WIDTH - 96 - PHOTO_SIZE;
-const PHOTO_Y = (HEIGHT - PHOTO_SIZE) / 2;
 
-function orbitNode({ cx, cy, slug, anchorX, anchorY }) {
+// Center of the abstract visual, in the space a portrait used to occupy.
+const VX = 980;
+const VY = HEIGHT / 2;
+const R_OUTER = 235;
+const R_MID = 165;
+
+function polar(cx, cy, r, angleDeg) {
+  const a = (angleDeg * Math.PI) / 180;
+  return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a) };
+}
+
+function orbitRing(r, opacity) {
+  return `<circle cx="${VX}" cy="${VY}" r="${r}" fill="none" stroke="#FFFFFF" stroke-opacity="${opacity}" stroke-width="1" stroke-dasharray="2 8"/>`;
+}
+
+function diamond(size, fillOpacity, strokeOpacity) {
+  const rx = size * 0.16;
+  return `<rect x="${VX - size / 2}" y="${VY - size / 2}" width="${size}" height="${size}" rx="${rx}" transform="rotate(45 ${VX} ${VY})" fill="url(#accentGrad)" fill-opacity="${fillOpacity}" stroke="#FFFFFF" stroke-opacity="${strokeOpacity}" stroke-width="1"/>`;
+}
+
+function glowingCore() {
+  return `
+    <circle cx="${VX}" cy="${VY}" r="52" fill="url(#accentGrad)" opacity="0.55" filter="url(#glowMed)"/>
+    <circle cx="${VX}" cy="${VY}" r="9" fill="#FFFFFF"/>
+    <circle cx="${VX}" cy="${VY}" r="16" fill="none" stroke="#FFFFFF" stroke-opacity="0.4" stroke-width="1"/>
+  `;
+}
+
+function techNode({ slug, angle }) {
   const r = 34;
+  const outer = polar(VX, VY, R_OUTER, angle);
+  const inner = polar(VX, VY, R_MID, angle);
   const icon = getIcon(slug);
-  const lx = cx + (anchorX > cx ? r : -r);
-  const line = `<line x1="${lx}" y1="${cy}" x2="${anchorX}" y2="${anchorY}" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 6"/>`;
-  const glow = `<circle cx="${cx}" cy="${cy}" r="${r + 10}" fill="#FFFFFF" opacity="0.06" filter="url(#glowSoft)"/>`;
+
+  const line = `<line x1="${inner.x.toFixed(1)}" y1="${inner.y.toFixed(1)}" x2="${outer.x.toFixed(1)}" y2="${outer.y.toFixed(1)}" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="3 6"/>`;
+  const glow = `<circle cx="${outer.x.toFixed(1)}" cy="${outer.y.toFixed(1)}" r="${r + 10}" fill="#FFFFFF" opacity="0.06" filter="url(#glowSoft)"/>`;
   const badge = `
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="#FFFFFF" fill-opacity="0.07"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+    <circle cx="${outer.x.toFixed(1)}" cy="${outer.y.toFixed(1)}" r="${r}" fill="#FFFFFF" fill-opacity="0.07"/>
+    <circle cx="${outer.x.toFixed(1)}" cy="${outer.y.toFixed(1)}" r="${r}" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
   `;
   let glyph = "";
   if (icon) {
     const scale = (r * 0.95) / 24;
-    const tx = cx - 12 * scale;
-    const ty = cy - 12 * scale;
+    const tx = outer.x - 12 * scale;
+    const ty = outer.y - 12 * scale;
     glyph = `<g transform="translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="#FFFFFF"/></g>`;
   }
   return `${line}${glow}${badge}${glyph}`;
 }
 
-export default function hero({ config, theme, fontCss, fonts, avatar }) {
+function particle(angle, r, size, opacity) {
+  const p = polar(VX, VY, r, angle);
+  return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${size}" fill="#FFFFFF" fill-opacity="${opacity}"/>`;
+}
+
+function abstractVisual() {
+  const nodes = [
+    { slug: "react", angle: -100 },
+    { slug: "typescript", angle: 20 },
+    { slug: "nextdotjs", angle: 140 },
+  ];
+  const particles = [60, 95, 200, -40, -150]
+    .map((angle, i) => particle(angle, i % 2 === 0 ? R_MID : R_OUTER, 2.5, 0.3))
+    .join("");
+
+  return `
+    ${orbitRing(R_OUTER, 0.07)}
+    ${orbitRing(R_MID, 0.09)}
+    ${diamond(260, 0.06, 0.12)}
+    ${diamond(190, 0.1, 0.18)}
+    ${diamond(120, 0.18, 0.26)}
+    ${particles}
+    ${glowingCore()}
+    ${nodes.map(techNode).join("")}
+  `;
+}
+
+export default function hero({ config, theme, fontCss, fonts }) {
   const { identity } = config;
   const [firstName, ...rest] = identity.fullName.split(" ");
   const lastName = rest.join(" ");
-
-  const ringPad = 8;
-  const ringX = PHOTO_X - ringPad;
-  const ringY = PHOTO_Y - ringPad;
-  const ringSize = PHOTO_SIZE + ringPad * 2;
-  const ringRadius = 48;
-  const clipId = "heroClip";
-  const tintId = "heroTint";
-  const desatId = "heroDesat";
-
-  let photo = "";
-  if (avatar.available) {
-    photo = `
-      <rect x="${ringX - 14}" y="${ringY - 14}" width="${ringSize + 28}" height="${ringSize + 28}" rx="${ringRadius + 14}" fill="url(#accentGrad)" opacity="0.35" filter="url(#glowMed)"/>
-      <rect x="${ringX}" y="${ringY}" width="${ringSize}" height="${ringSize}" rx="${ringRadius}" fill="url(#accentGrad)"/>
-      <clipPath id="${clipId}"><rect x="${PHOTO_X}" y="${PHOTO_Y}" width="${PHOTO_SIZE}" height="${PHOTO_SIZE}" rx="${ringRadius - 8}"/></clipPath>
-      <filter id="${desatId}"><feColorMatrix type="saturate" values="0.35"/></filter>
-      <g clip-path="url(#${clipId})">
-        <image href="${avatar.dataUri}" x="${PHOTO_X}" y="${PHOTO_Y}" width="${PHOTO_SIZE}" height="${PHOTO_SIZE}" preserveAspectRatio="xMidYMid slice" filter="url(#${desatId})"/>
-        <rect x="${PHOTO_X}" y="${PHOTO_Y}" width="${PHOTO_SIZE}" height="${PHOTO_SIZE}" fill="url(#accentGrad)" opacity="0.22"/>
-        <rect x="${PHOTO_X}" y="${PHOTO_Y}" width="${PHOTO_SIZE}" height="${PHOTO_SIZE}" fill="${theme.bg}" opacity="0.18"/>
-      </g>
-      <rect x="${PHOTO_X + 0.5}" y="${PHOTO_Y + 0.5}" width="${PHOTO_SIZE - 1}" height="${PHOTO_SIZE - 1}" rx="${ringRadius - 8}" fill="none" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1"/>
-      ${orbitNode({ cx: ringX - 10, cy: ringY + 70, slug: "react", anchorX: ringX + 20, anchorY: ringY + 70 })}
-      ${orbitNode({ cx: ringX - 28, cy: ringY + ringSize - 60, slug: "typescript", anchorX: ringX + 10, anchorY: ringY + ringSize - 60 })}
-      ${orbitNode({ cx: ringX + ringSize + 10, cy: ringY + 40, slug: "nextdotjs", anchorX: ringX + ringSize - 20, anchorY: ringY + 60 })}
-    `;
-  }
 
   const eyebrowText = identity.role.toUpperCase();
   const eyebrowW = eyebrowText.length * 9.4 + 32;
@@ -106,7 +134,7 @@ export default function hero({ config, theme, fontCss, fonts, avatar }) {
     ${roleLine}
     ${locationLine}
     ${statusBadge}
-    ${photo}
+    ${abstractVisual()}
     <rect x="0.5" y="0.5" width="${WIDTH - 1}" height="${HEIGHT - 1}" rx="28" fill="none" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
   `;
 
