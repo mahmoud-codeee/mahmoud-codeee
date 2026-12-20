@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-19T09:14:33.829Z",
+  "fetchedAt": "2026-12-20T09:24:51.240Z",
   "login": "mahmoud-codeee",
   "stats": {
     "totalCommitContributions": 138,
@@ -1546,12 +1546,9 @@
     "available": true
   },
   "streak": {
-    "current": 1,
+    "current": 0,
     "longest": 5,
-    "currentRange": {
-      "end": "2026-12-18",
-      "start": "2026-12-19"
-    },
+    "currentRange": null,
     "longestRange": {
       "start": "2026-07-31",
       "end": "2026-08-04"
