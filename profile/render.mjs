@@ -2,32 +2,31 @@
 // profile/render.mjs
 //
 // Reads profile/config.json + profile/data/github.json (+ profile/avatar.jpg
-// if present), generates every SVG card in both dark and light variants,
-// and writes them to profile/cards/. Run `npm run fetch` first so
+// and profile/assets/screenshots/*.jpg if present), and generates every
+// graphic the README embeds for the "modern futuristic developer portfolio"
+// system: hero, tech stack, experience, project cards, activity panel,
+// contact banner, and the small link badges. Run `npm run fetch` first so
 // data/github.json is up to date — render.mjs never calls the network
 // itself, it only draws what it's given.
 
-import { mkdir, writeFile, readFile, access } from "node:fs/promises";
+import { mkdir, writeFile, readFile, access, readdir, unlink } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { buildFontFaceCss } from "./lib/font.mjs";
 import { loadAvatarPhoto } from "./lib/avatar.mjs";
 
-import header from "./generators/header.mjs";
-import about from "./generators/about.mjs";
+import hero from "./generators/hero.mjs";
 import stack from "./generators/stack.mjs";
-import stats from "./generators/stats.mjs";
-import languages from "./generators/languages.mjs";
-import streak from "./generators/streak.mjs";
-import footer from "./generators/footer.mjs";
-import { renderProjectCard } from "./generators/projects.mjs";
+import experience from "./generators/experience.mjs";
+import activity from "./generators/activity.mjs";
+import contact from "./generators/contact.mjs";
 import { renderLinkButton, LINK_BUTTONS } from "./generators/links.mjs";
+import { compositeProjectCard, renderProjectPlaceholder } from "./generators/projects.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 const CARDS_DIR = path.join(ROOT, "profile/cards");
-const MODES = ["dark", "light"];
 
 async function fileExists(p) {
   try {
@@ -42,12 +41,19 @@ async function loadJson(relPath) {
   return JSON.parse(await readFile(path.join(ROOT, relPath), "utf8"));
 }
 
-async function writeCard(name, mode, svg) {
-  await writeFile(path.join(CARDS_DIR, `${name}-${mode}.svg`), svg, "utf8");
+async function writeCard(name, ext, data) {
+  await writeFile(path.join(CARDS_DIR, `${name}.${ext}`), data, ext === "svg" ? "utf8" : undefined);
 }
 
 async function main() {
   await mkdir(CARDS_DIR, { recursive: true });
+
+  // Clear previously generated graphics first so a renamed/removed one
+  // never lingers as stale output alongside the new set.
+  const existing = await readdir(CARDS_DIR).catch(() => []);
+  await Promise.all(
+    existing.filter((f) => f.endsWith(".svg") || f.endsWith(".png")).map((f) => unlink(path.join(CARDS_DIR, f)))
+  );
 
   const config = await loadJson("profile/config.json");
 
@@ -69,33 +75,39 @@ async function main() {
   const avatarAbsPath = path.join(ROOT, config.identity.avatarPath);
   const hasAvatar = await fileExists(avatarAbsPath);
   if (!hasAvatar) {
-    console.warn(`[render] ${config.identity.avatarPath} not found — rendering a plain "M" placeholder instead of a portrait. Add a real photo and re-run to replace it.`);
+    console.warn(`[render] ${config.identity.avatarPath} not found — rendering the hero without a portrait. Add a real photo and re-run to include it.`);
   }
-  const avatar = await loadAvatarPhoto(avatarAbsPath, 360);
+  const avatar = await loadAvatarPhoto(avatarAbsPath, 560);
 
-  const { css: fontCss, family: fontFamily } = await buildFontFaceCss(config);
+  const { css: fontCss, display, mono } = await buildFontFaceCss(config);
+  const fonts = { display, mono };
 
-  for (const mode of MODES) {
-    const theme = config.theme[mode];
-    const ctx = { config, data, theme, mode, fontCss, fontFamily, avatar };
+  const theme = config.theme;
+  const ctx = { config, data, theme, fontCss, fonts, avatar };
 
-    await writeCard("header", mode, header(ctx));
-    await writeCard("about", mode, about(ctx));
-    await writeCard("stack", mode, stack(ctx));
-    await writeCard("stats", mode, stats(ctx));
-    await writeCard("languages", mode, languages(ctx));
-    await writeCard("streak", mode, streak(ctx));
-    await writeCard("footer", mode, footer(ctx));
+  await writeCard("hero", "svg", hero(ctx));
+  await writeCard("stack", "svg", stack(ctx));
+  await writeCard("experience", "svg", experience(ctx));
+  await writeCard("activity", "svg", activity(ctx));
+  await writeCard("contact", "svg", contact(ctx));
 
-    for (const project of config.projects) {
-      const svg = renderProjectCard({ project, theme, fontFamily, fontCss });
-      await writeCard(`project-${project.name}`, mode, svg);
+  for (const button of LINK_BUTTONS) {
+    const svg = renderLinkButton({ button, theme, fontCss, fonts });
+    await writeCard(`link-${button.key}`, "svg", svg);
+  }
+
+  for (const project of config.projects) {
+    if (project.screenshot) {
+      const screenshotAbsPath = path.join(ROOT, project.screenshot);
+      const hasShot = await fileExists(screenshotAbsPath);
+      if (hasShot) {
+        const png = await compositeProjectCard({ project, fontCss, fonts, screenshotAbsPath });
+        await writeCard(`project-${project.name}`, "png", png);
+        continue;
+      }
+      console.warn(`[render] ${project.screenshot} not found for project "${project.name}" — falling back to the no-preview placeholder.`);
     }
-
-    for (const button of LINK_BUTTONS) {
-      const svg = renderLinkButton({ button, theme, fontFamily, fontCss });
-      await writeCard(`link-${button.key}`, mode, svg);
-    }
+    await writeCard(`project-${project.name}`, "svg", renderProjectPlaceholder({ project, theme, fontCss, fonts }));
   }
 
   console.log(`[render] wrote cards to ${path.relative(ROOT, CARDS_DIR)} (avatar: ${hasAvatar ? "real photo" : "placeholder"}, data source: ${data.source})`);

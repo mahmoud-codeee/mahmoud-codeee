@@ -1,169 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-color-mode="dark" data-dark-theme="dark">
 <head>
 <meta charset="UTF-8">
 <title>mahmoud-codeee profile — local preview</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-dark.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
 <style>
-  :root {
-    --bg: #FBF3EC;
-    --panel: #F2E4D8;
-    --text: #140A0B;
-    --muted: #6B5650;
-    --accent: #E1141A;
+  body { margin: 0; background: #0d1117; }
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    background: #161b22; border-bottom: 1px solid #30363d;
+    color: #c9d1d9; font: 13px -apple-system, "Segoe UI", sans-serif;
+    padding: 10px 24px;
   }
-  [data-theme="dark"] {
-    --bg: #140A0B;
-    --panel: #1D1012;
-    --text: #FBF3EC;
-    --muted: #B9A79F;
-    --accent: #E1141A;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-  header {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 32px;
-    background: var(--panel);
-    border-bottom: 1px solid rgba(128,128,128,0.25);
-  }
-  header h1 { font-size: 16px; margin: 0; }
-  header p { font-size: 12px; margin: 2px 0 0; color: var(--muted); }
-  .controls { display: flex; gap: 10px; align-items: center; }
-  button {
-    font-family: inherit;
-    font-size: 13px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--muted);
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-  }
-  button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  main { max-width: 1280px; margin: 0 auto; padding: 32px; }
-  section { margin-bottom: 40px; }
-  section h2 {
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin: 0 0 10px;
-  }
-  img { max-width: 100%; display: block; border-radius: 14px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .row { display: flex; flex-wrap: wrap; gap: 12px; }
-  .note {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 40px;
-    line-height: 1.6;
-    border-top: 1px solid rgba(128,128,128,0.25);
-    padding-top: 16px;
-  }
-  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .topbar b { color: #f0f6fc; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 32px; }
+  .markdown-body img { background: transparent; }
+  #status { color: #8b949e; }
 </style>
 </head>
-<body data-theme="dark">
-  <header>
-    <div>
-      <h1>mahmoud-codeee profile — local preview</h1>
-      <p>Renders directly from <code>profile/cards/*.svg</code>. Re-run <code>npm run build</code> after editing config/generators, then refresh.</p>
-    </div>
-    <div class="controls">
-      <button id="btn-dark" class="active">Dark</button>
-      <button id="btn-light">Light</button>
-      <button id="btn-motion">Reduced motion: off</button>
-    </div>
-  </header>
-
-  <main>
-    <section><h2>1. Header</h2><img data-card="header" /></section>
-    <section><h2>2. About</h2><img data-card="about" /></section>
-    <section><h2>3. Stack</h2><img data-card="stack" /></section>
-    <section><h2>4. Stats</h2><img data-card="stats" /></section>
-    <section><h2>5. Languages</h2><img data-card="languages" /></section>
-    <section><h2>6. Streak</h2><img data-card="streak" /></section>
-
-    <section>
-      <h2>7. Projects</h2>
-      <div class="grid">
-        <a href="https://github.com/mahmoud-codeee/my-portfolio" target="_blank"><img data-card="project-my-portfolio" /></a>
-        <a href="https://github.com/mahmoud-codeee/typerush" target="_blank"><img data-card="project-typerush" /></a>
-        <a href="https://github.com/mahmoud-codeee/task-manager-soft-ui" target="_blank"><img data-card="project-task-manager-soft-ui" /></a>
-        <a href="https://github.com/mahmoud-codeee/weather-app" target="_blank"><img data-card="project-weather-app" /></a>
-      </div>
-    </section>
-
-    <section>
-      <h2>8. Links</h2>
-      <div class="row">
-        <a href="https://github.com/mahmoud-codeee" target="_blank"><img data-card="link-github" /></a>
-        <a href="https://www.linkedin.com/in/mahmoud-saad-mokhtar" target="_blank"><img data-card="link-linkedin" /></a>
-        <a href="https://mahmoud-codeee.github.io/my-portfolio/" target="_blank"><img data-card="link-portfolio" /></a>
-        <a href="mailto:mahmoudsaad200251@gmail.com"><img data-card="link-email" /></a>
-      </div>
-    </section>
-
-    <section><h2>9. Footer</h2><img data-card="footer" /></section>
-
-    <p class="note">
-      "Reduced motion" here simulates <code>prefers-reduced-motion: reduce</code> by
-      reloading each SVG with its animations frozen on the fully-built frame —
-      the same rule every card's own &lt;style&gt; block defines, so it will behave
-      identically for a real visitor whose OS requests reduced motion.
-    </p>
-  </main>
+<body>
+  <div class="topbar">
+    <b>mahmoud-codeee profile — local preview</b> · renders <code>README.md</code> through the same markdown renderer family GitHub uses, with real local images. <span id="status"></span>
+  </div>
+  <div class="wrap markdown-body" id="content">Loading…</div>
 
   <script>
-    // Local preview convenience only — README.md itself contains no script.
-    const imgs = Array.from(document.querySelectorAll("img[data-card]"));
-    let theme = "dark";
-    let reducedMotion = false;
-
-    async function applyImage(img) {
-      const base = `profile/cards/${img.dataset.card}-${theme}.svg`;
-      if (!reducedMotion) {
-        img.src = base;
-        return;
-      }
+    async function render() {
+      const status = document.getElementById("status");
       try {
-        const res = await fetch(base);
-        let svg = await res.text();
-        svg = svg.replace(
-          "<style>",
-          "<style>.sq{animation:none !important;opacity:1 !important;transform:none !important;}.ln{animation:none !important;opacity:1 !important;}.cursor{display:none;}"
-        );
-        img.src = "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
+        const res = await fetch("README.md", { cache: "no-store" });
+        const md = await res.text();
+        document.getElementById("content").innerHTML = marked.parse(md, { gfm: true, breaks: false });
+        status.textContent = "· loaded " + new Date().toLocaleTimeString();
       } catch (e) {
-        img.src = base;
+        document.getElementById("content").textContent = "Failed to load README.md: " + e.message;
       }
     }
-
-    function render() {
-      imgs.forEach(applyImage);
-      document.body.dataset.theme = theme;
-      document.getElementById("btn-dark").classList.toggle("active", theme === "dark");
-      document.getElementById("btn-light").classList.toggle("active", theme === "light");
-      document.getElementById("btn-motion").textContent = `Reduced motion: ${reducedMotion ? "on" : "off"}`;
-    }
-
-    document.getElementById("btn-dark").onclick = () => { theme = "dark"; render(); };
-    document.getElementById("btn-light").onclick = () => { theme = "light"; render(); };
-    document.getElementById("btn-motion").onclick = () => { reducedMotion = !reducedMotion; render(); };
-
     render();
+    setInterval(render, 4000); // picks up re-renders without a manual refresh
   </script>
 </body>
 </html>

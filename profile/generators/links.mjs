@@ -1,57 +1,54 @@
 // profile/generators/links.mjs
-// Card 8: GitHub + LinkedIn buttons (plus portfolio & email, since the
-// links already exist and are verified). Same one-SVG-per-link approach
-// as projects.mjs, for the same reason — an <img> in a README can only
-// point at one href, so each button is rendered standalone and README.md
-// wraps each in its own markdown link.
+// Small glass link badges — the clickable stand-in for "social links" in
+// the hero, since a single <img> in a README can only carry one href, so
+// each link is its own small image wrapped in its own markdown link.
 
-import { svgShell, rectSquare, textLine, staggerDelays, escapeXml } from "../lib/svgkit.mjs";
+import { svgShell, textLine, sharedDefs, glassPanel } from "../lib/svgkit.mjs";
 import { getIcon } from "../lib/icons.mjs";
 
-const WIDTH = 280;
-const HEIGHT = 68;
-const DUR = 7;
+const WIDTH = 240;
+const HEIGHT = 64;
 
 export const LINK_BUTTONS = [
-  { key: "github", label: "GitHub", glyphSlug: "github" },
-  // simple-icons does not ship a LinkedIn mark (removed over brand-guideline
-  // enforcement), so this falls back to a plain "in" monogram rather than
-  // fabricating a logo.
-  { key: "linkedin", label: "LinkedIn", glyphSlug: null, glyphText: "in" },
-  { key: "portfolio", label: "Portfolio", glyphSlug: null, glyphText: "↗" },
-  { key: "email", label: "Email", glyphSlug: null, glyphText: "@" },
+  { key: "github", label: "GitHub", slug: "github" },
+  { key: "linkedin", label: "LinkedIn", slug: "linkedin", fallbackGlyph: "in" },
+  { key: "portfolio", label: "Portfolio", slug: "googlechrome" },
+  { key: "email", label: "Email", slug: "gmail" },
 ];
 
-export function renderLinkButton({ button, theme, fontFamily, fontCss }) {
-  const delays = staggerDelays(2, { dur: DUR, buildFrac: 0.4 });
-  const icon = getIcon(button.glyphSlug);
+export function renderLinkButton({ button, theme, fontCss, fonts }) {
+  const icon = getIcon(button.slug);
+  const badgeSize = 40;
+  const badgeY = (HEIGHT - badgeSize) / 2;
+  const badgeX = 12;
 
-  let glyph;
+  let glyph = "";
   if (icon) {
-    const scale = 21 / 24;
-    glyph = `<g class="ln" style="animation-delay:${delays[0].toFixed(3)}s" transform="translate(25,23) scale(${scale})"><path d="${icon.path}" fill="${theme.text}"/></g>`;
-  } else {
-    glyph = textLine({ x: 36, y: 42, text: button.glyphText, size: 21, weight: 700, fill: theme.red, anchor: "middle", delay: delays[0] });
+    const scale = (badgeSize * 0.5) / 24;
+    const tx = badgeX + badgeSize / 2 - 12 * scale;
+    const ty = badgeY + badgeSize / 2 - 12 * scale;
+    glyph = `<g transform="translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="#FFFFFF"/></g>`;
+  } else if (button.fallbackGlyph) {
+    // simple-icons ships no LinkedIn mark (removed over brand-guideline
+    // enforcement) — fall back to a plain monogram rather than a blank badge.
+    glyph = textLine({ x: badgeX + badgeSize / 2, y: badgeY + badgeSize / 2 + 6, text: button.fallbackGlyph, size: 17, weight: 700, fill: "#FFFFFF", anchor: "middle", font: fonts.display });
   }
 
   const body = `
-    <rect x="1" y="1" width="${WIDTH - 2}" height="${HEIGHT - 2}" rx="16" fill="${theme.bgRaised}" stroke="${theme.grid}"/>
-    ${rectSquare({ x: 15, y: 13, size: 42, rx: 10, fill: theme.bg, delay: delays[0] })}
+    ${glassPanel({ x: 1, y: 1, w: WIDTH - 2, h: HEIGHT - 2, rx: 18 })}
+    <circle cx="${badgeX + badgeSize / 2}" cy="${badgeY + badgeSize / 2}" r="${badgeSize / 2}" fill="url(#accentGrad)" opacity="0.85"/>
     ${glyph}
-    ${textLine({ x: 70, y: 40, text: button.label, size: 18, weight: 700, fill: theme.text, delay: delays[1] })}
+    ${textLine({ x: badgeX + badgeSize + 16, y: HEIGHT / 2 + 6, text: button.label, size: 16, weight: 700, fill: theme.text, font: fonts.display })}
   `;
 
   return svgShell({
     width: WIDTH,
     height: HEIGHT,
     title: `${button.label} link`,
-    bg: "none",
-    radius: 16,
+    bg: theme.bg,
+    radius: 18,
     fontCss,
-    fontFamily,
-    dur: DUR,
+    defsExtra: sharedDefs(theme),
     body,
   });
 }
-
-export const LINK_BUTTON_SIZE = { width: WIDTH, height: HEIGHT };

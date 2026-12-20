@@ -1,90 +1,66 @@
 // profile/generators/stack.mjs
-// Card 3: animated technology tiles — one square per skill in
-// profile/config.json, rendered with its real simple-icons brand logo
-// (monogram fallback for the handful of tools with no simple-icons entry,
-// e.g. Yup).
+// A glass-tile tech stack grid, grouped by category, in the futuristic
+// system — real simple-icons brand logos (rendered in white, matching the
+// hero's orbit nodes), never a fabricated logo.
 
-import { svgShell, rectSquare, textLine, staggerDelays, rowMajor, iconFillFor } from "../lib/svgkit.mjs";
+import { svgShell, textLine, sharedDefs, atmosphericBackground, glassPanel, gradientDivider } from "../lib/svgkit.mjs";
 import { getIcon } from "../lib/icons.mjs";
 
 const WIDTH = 1280;
-const DUR = 9;
-const COLS = 8;
-const CELL_W = 150;
-const CELL_H = 126;
-const TILE = 60;
-const TOP = 84;
-const LEFT = (WIDTH - COLS * CELL_W) / 2;
+const PANEL_X = 32;
+const PANEL_W = WIDTH - PANEL_X * 2;
+const PAD_X = 64;
+const TILE = 84;
+const GAP = 28;
 
-export default function stack({ config, theme, fontFamily, fontCss }) {
-  const items = [
-    ...config.skills.languages,
-    ...config.skills.frameworks,
-    ...config.skills.tools,
-  ];
-  const rows = Math.ceil(items.length / COLS);
-  const delays = staggerDelays(items.length, { dur: DUR, buildFrac: 0.5, order: rowMajor });
+function categoryRow({ theme, fonts }, label, items, y) {
+  const labelLine = textLine({ x: PAD_X, y, text: label.toUpperCase(), size: 13, weight: 700, fill: theme.textMuted, spacing: 2, font: fonts.mono });
+  const tileTop = y + 26;
 
   const tiles = items
     .map((item, i) => {
-      const col = i % COLS;
-      const row = Math.floor(i / COLS);
-      const cx = LEFT + col * CELL_W + CELL_W / 2;
-      const cy = TOP + row * CELL_H;
+      const x = PAD_X + i * (TILE + GAP);
       const icon = getIcon(item.slug);
-      const delay = delays[i];
-
-      const tileBg = rectSquare({
-        x: cx - TILE / 2,
-        y: cy,
-        size: TILE,
-        rx: 14,
-        fill: theme.bgRaised,
-        delay,
-      });
-
-      let glyph;
+      let glyph = "";
       if (icon) {
-        const scale = (TILE * 0.52) / 24; // simple-icons paths are drawn on a 24x24 grid
-        const tx = cx - 12 * scale;
-        const ty = cy + TILE / 2 - 12 * scale;
-        const fill = iconFillFor(icon.hex, theme.bgRaised, theme.text);
-        glyph = `<g class="ln" style="animation-delay:${delay.toFixed(3)}s" transform="translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="${fill}"/></g>`;
+        const scale = (TILE * 0.42) / 24;
+        const tx = x + TILE / 2 - 12 * scale;
+        const ty = tileTop + TILE / 2 - 12 * scale;
+        glyph = `<g transform="translate(${tx.toFixed(2)},${ty.toFixed(2)}) scale(${scale.toFixed(4)})"><path d="${icon.path}" fill="#FFFFFF"/></g>`;
       } else {
-        glyph = textLine({
-          x: cx,
-          y: cy + TILE / 2 + 9,
-          text: item.name.slice(0, 1).toUpperCase(),
-          size: 28,
-          weight: 700,
-          fill: theme.red,
-          anchor: "middle",
-          delay,
-        });
+        glyph = textLine({ x: x + TILE / 2, y: tileTop + TILE / 2 + 9, text: item.name.slice(0, 1).toUpperCase(), size: 26, weight: 700, fill: theme.text, anchor: "middle", font: fonts.display });
       }
-
-      const label = textLine({
-        x: cx,
-        y: cy + TILE + 26,
-        text: item.name,
-        size: 14,
-        weight: 400,
-        fill: theme.textMuted,
-        anchor: "middle",
-        delay,
-      });
-
-      return `${tileBg}${glyph}${label}`;
+      const name = textLine({ x: x + TILE / 2, y: tileTop + TILE + 26, text: item.name, size: 13.5, weight: 500, fill: theme.textMuted, anchor: "middle", font: fonts.display });
+      return `${glassPanel({ x, y: tileTop, w: TILE, h: TILE, rx: 20 })}${glyph}${name}`;
     })
     .join("");
 
-  const height = TOP + rows * CELL_H + 30;
+  return { markup: labelLine + tiles, bottom: tileTop + TILE + 26 + 20 };
+}
+
+export default function stack({ config, theme, fontCss, fonts }) {
+  const groups = [
+    { label: "Languages", items: config.skills.languages },
+    { label: "Frameworks & Libraries", items: config.skills.frameworks },
+    { label: "Tools", items: config.skills.tools },
+  ];
+
+  let cursor = 182;
+  const rows = [];
+  for (const g of groups) {
+    const { markup, bottom } = categoryRow({ theme, fonts }, g.label, g.items, cursor);
+    rows.push(markup);
+    cursor = bottom + 36;
+  }
+
+  const height = cursor + 24;
 
   const body = `
-    <rect x="1" y="1" width="${WIDTH - 2}" height="${height - 2}" rx="20" fill="none" stroke="${theme.grid}" stroke-width="1"/>
-    ${textLine({ x: 48, y: 48, text: "stack --installed", size: 19, weight: 700, fill: theme.red })}
-    ${textLine({ x: 48 + "stack --installed".length * 11.8, y: 48, text: `(${items.length} technologies)`, size: 14.5, weight: 400, fill: theme.textMuted })}
-    ${tiles}
+    ${atmosphericBackground({ width: WIDTH, height, theme })}
+    ${glassPanel({ x: PANEL_X, y: 32, w: PANEL_W, h: height - 64, rx: 28 })}
+    ${textLine({ x: PAD_X, y: 100, text: "TECH STACK", size: 15, weight: 700, fill: theme.blue, spacing: 2.5, font: fonts.mono })}
+    ${gradientDivider({ x: PAD_X, y: 140, w: PANEL_W - (PAD_X - PANEL_X) * 2 })}
+    ${rows.join("\n")}
   `;
 
   return svgShell({
@@ -92,9 +68,9 @@ export default function stack({ config, theme, fontFamily, fontCss }) {
     height,
     title: "Mahmoud's technology stack",
     bg: theme.bg,
+    radius: 28,
     fontCss,
-    fontFamily,
-    dur: DUR,
+    defsExtra: sharedDefs(theme),
     body,
   });
 }
