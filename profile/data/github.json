@@ -1,14 +1,14 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-21T10:36:28.448Z",
+  "fetchedAt": "2026-12-22T10:15:20.690Z",
   "login": "mahmoud-codeee",
   "stats": {
-    "totalCommitContributions": 140,
+    "totalCommitContributions": 103,
     "totalPullRequestContributions": 3,
     "totalIssueContributions": 7,
     "totalPullRequestReviewContributions": 0,
     "totalStars": 0,
-    "totalRepos": 10,
+    "totalRepos": 8,
     "followers": 3
   },
   "statsAvailable": true,
@@ -16,44 +16,44 @@
     {
       "name": "TypeScript",
       "color": "#3178c6",
-      "bytes": 287965,
-      "pct": 44.859042921924875
+      "bytes": 232438,
+      "pct": 39.85138754110503
     },
     {
       "name": "PHP",
       "color": "#4F5D95",
       "bytes": 144503,
-      "pct": 22.510604689274427
+      "pct": 24.77497248234927
     },
     {
       "name": "JavaScript",
       "color": "#f1e05a",
       "bytes": 112309,
-      "pct": 17.49543955521838
+      "pct": 19.25532607987491
     },
     {
       "name": "Blade",
       "color": "#f7523f",
       "bytes": 72302,
-      "pct": 11.263169209247694
+      "pct": 12.396144442806149
     },
     {
       "name": "CSS",
       "color": "#663399",
-      "bytes": 13329,
-      "pct": 2.0763849186753136
+      "bytes": 12463,
+      "pct": 2.136775582842702
     },
     {
       "name": "HTML",
       "color": "#e34c26",
-      "bytes": 9642,
-      "pct": 1.5020259123615705
+      "bytes": 7364,
+      "pct": 1.262554392365695
     },
     {
       "name": "PowerShell",
       "color": "#012456",
       "bytes": 1883,
-      "pct": 0.2933327932977429
+      "pct": 0.32283947865624707
     }
   ],
   "calendar": {
@@ -1546,12 +1546,9 @@
     "available": true
   },
   "streak": {
-    "current": 1,
+    "current": 0,
     "longest": 5,
-    "currentRange": {
-      "end": "2026-12-20",
-      "start": "2026-12-21"
-    },
+    "currentRange": null,
     "longestRange": {
       "start": "2026-07-31",
       "end": "2026-08-04"
