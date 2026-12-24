@@ -1,6 +1,6 @@
 {
   "source": "graphql",
-  "fetchedAt": "2026-12-23T10:01:46.523Z",
+  "fetchedAt": "2026-12-24T10:24:52.611Z",
   "login": "mahmoud-codeee",
   "stats": {
     "totalCommitContributions": 103,
@@ -9,7 +9,7 @@
     "totalPullRequestReviewContributions": 0,
     "totalStars": 0,
     "totalRepos": 8,
-    "followers": 3
+    "followers": 2
   },
   "statsAvailable": true,
   "languages": [
